@@ -1,0 +1,267 @@
+<!doctype html>
+<html lang="fr">
+  <head>
+    <meta charset="UTF-8" />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <link rel="icon" type="image/svg+xml" sizes="16x16" href="/favicon-16x16.svg" />
+    <link rel="icon" type="image/svg+xml" sizes="32x32" href="/favicon.svg" />
+    <link rel="apple-touch-icon" href="/apple-touch-icon.svg" />
+    <link rel="shortcut icon" href="/favicon.svg" />
+    <link rel="manifest" href="/manifest.json" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Lengo 360 - Plateforme de Gestion d'Entreprise</title>
+
+    <!-- SEO Meta Tags -->
+    <meta name="description" content="Lengo 360 est une plateforme complète de gestion d'entreprise SaaS qui simplifie la comptabilité, la facturation, les projets, les RH et bien plus encore." />
+    <meta name="keywords" content="gestion entreprise, ERP, comptabilité, facturation, CRM, ressources humaines, gestion de projets" />
+    <meta name="author" content="Lengo 360" />
+
+    <!-- Open Graph Meta Tags (Facebook, LinkedIn) -->
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="Lengo 360" />
+    <meta property="og:title" content="Lengo 360 - Plateforme de Gestion d'Entreprise" />
+    <meta property="og:description" content="Plateforme complète de gestion d'entreprise : comptabilité, facturation, CRM, RH, gestion de projets et bien plus encore." />
+    <meta property="og:image" content="/og-image.svg" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:url" content="" />
+
+    <!-- Twitter Card Meta Tags -->
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="Lengo 360 - Plateforme de Gestion d'Entreprise" />
+    <meta name="twitter:description" content="Plateforme complète de gestion d'entreprise : comptabilité, facturation, CRM, RH, gestion de projets et bien plus encore." />
+    <meta name="twitter:image" content="/og-image.svg" />
+
+    <!-- Mobile App Meta Tags -->
+    <meta name="mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-status-bar-style" content="default" />
+    <meta name="apple-mobile-web-app-title" content="Lengo 360" />
+
+    <!-- Theme Color -->
+    <meta name="theme-color" content="#2362B0" />
+
+    <!-- Content Security Policy -->
+    <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' 'unsafe-eval' https://challenges.cloudflare.com https://static.cloudflareinsights.com https://code.tidio.co https://*.tidio.co https://static.axept.io https://*.axept.io; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com https://*.tidio.co; font-src 'self' https://fonts.gstatic.com https://*.tidio.co data:; img-src 'self' data: https: blob:; media-src 'self' https://code.tidio.co https://*.tidio.co blob: data:; connect-src 'self' https://*.supabase.co wss://*.supabase.co https://challenges.cloudflare.com https://openrouter.ai https://api.z.ai https://ipapi.co https://api.ipify.org https://flagcdn.com https://api.lengopay.com https://api.country.is https://api.openrouter.ai https://cloudflareinsights.com https://*.tidio.co wss://*.tidio.co https://*.axept.io; frame-src 'self' https://*.supabase.co https://challenges.cloudflare.com https://*.tidio.co https://*.axept.io blob: data:; worker-src 'self' blob:; child-src 'self' https://*.tidio.co blob:; object-src 'none';">
+
+    <style>
+      @import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap');
+
+      #initial-loader {
+        position: fixed;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 100%;
+        background: linear-gradient(135deg, #1e3a8a 0%, #2362B0 50%, #3b82f6 100%);
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        z-index: 9999;
+        transition: opacity 0.6s ease-out, transform 0.6s ease-out;
+        font-family: 'Inter', system-ui, -apple-system, sans-serif;
+      }
+
+      #initial-loader.hidden {
+        opacity: 0;
+        transform: scale(0.95);
+        pointer-events: none;
+      }
+
+      .loader-container {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+      }
+
+      .loader-logo {
+        width: 100px;
+        height: 100px;
+        margin-bottom: 40px;
+        filter: drop-shadow(0 10px 30px rgba(0, 0, 0, 0.3));
+        opacity: 0;
+        animation: logoAppear 0.5s ease-out forwards, floatPulse 3s ease-in-out 0.5s infinite;
+      }
+
+      .loader-spinner-wrapper {
+        position: relative;
+        width: 80px;
+        height: 80px;
+        margin-bottom: 30px;
+        opacity: 0;
+        animation: fadeInElement 0.4s ease-out 0.3s forwards;
+      }
+
+      .loader-spinner {
+        width: 80px;
+        height: 80px;
+        border: 5px solid rgba(255, 255, 255, 0.1);
+        border-top: 5px solid #ffffff;
+        border-right: 5px solid rgba(255, 255, 255, 0.6);
+        border-radius: 50%;
+        animation: spin 1.2s cubic-bezier(0.68, -0.55, 0.265, 1.55) infinite;
+        box-shadow: 0 0 40px rgba(255, 255, 255, 0.2);
+      }
+
+      .loader-spinner-inner {
+        position: absolute;
+        top: 50%;
+        left: 50%;
+        transform: translate(-50%, -50%);
+        width: 50px;
+        height: 50px;
+        border: 4px solid transparent;
+        border-bottom: 4px solid rgba(255, 255, 255, 0.7);
+        border-radius: 50%;
+        animation: spin 0.8s linear infinite reverse;
+      }
+
+      .loader-brand {
+        text-align: center;
+        margin-bottom: 20px;
+        opacity: 0;
+        animation: fadeInElement 0.4s ease-out 0.4s forwards;
+      }
+
+      .loader-title {
+        color: #ffffff;
+        font-size: 32px;
+        font-weight: 800;
+        letter-spacing: -0.5px;
+        margin-bottom: 8px;
+        text-shadow: 0 4px 20px rgba(0, 0, 0, 0.3);
+        animation: shimmer 2s ease-in-out 0.8s infinite;
+      }
+
+      .loader-subtitle {
+        color: rgba(255, 255, 255, 0.8);
+        font-size: 14px;
+        font-weight: 500;
+        letter-spacing: 1px;
+        text-transform: uppercase;
+      }
+
+      .loader-text {
+        margin-top: 30px;
+        color: #ffffff;
+        font-size: 16px;
+        font-weight: 500;
+        letter-spacing: 0.5px;
+        opacity: 0;
+        animation: fadeInElement 0.4s ease-out 0.6s forwards;
+      }
+
+      .loader-progress {
+        width: 200px;
+        height: 3px;
+        background: rgba(255, 255, 255, 0.2);
+        border-radius: 2px;
+        margin-top: 20px;
+        overflow: hidden;
+        opacity: 0;
+        animation: fadeInElement 0.4s ease-out 0.7s forwards;
+      }
+
+      .loader-progress-bar {
+        height: 100%;
+        background: linear-gradient(90deg, #ffffff 0%, rgba(255, 255, 255, 0.8) 100%);
+        border-radius: 2px;
+        animation: progress 2s ease-in-out 0.7s infinite;
+      }
+
+      @keyframes spin {
+        0% { transform: rotate(0deg); }
+        100% { transform: rotate(360deg); }
+      }
+
+      @keyframes logoAppear {
+        0% {
+          opacity: 0;
+          transform: scale(0.5) translateY(-20px);
+        }
+        60% {
+          transform: scale(1.1) translateY(0px);
+        }
+        100% {
+          opacity: 1;
+          transform: scale(1) translateY(0px);
+        }
+      }
+
+      @keyframes floatPulse {
+        0%, 100% {
+          transform: translateY(0px) scale(1);
+        }
+        50% {
+          transform: translateY(-10px) scale(1.05);
+        }
+      }
+
+      @keyframes fadeInElement {
+        from {
+          opacity: 0;
+          transform: translateY(15px);
+        }
+        to {
+          opacity: 1;
+          transform: translateY(0);
+        }
+      }
+
+      @keyframes shimmer {
+        0%, 100% { opacity: 1; }
+        50% { opacity: 0.8; }
+      }
+
+      @keyframes progress {
+        0% {
+          width: 0%;
+          margin-left: 0%;
+        }
+        50% {
+          width: 70%;
+          margin-left: 15%;
+        }
+        100% {
+          width: 0%;
+          margin-left: 100%;
+        }
+      }
+
+      body {
+        margin: 0;
+        padding: 0;
+      }
+    </style>
+  </head>
+  <body>
+    <div id="initial-loader">
+      <div class="loader-container">
+        <svg class="loader-logo" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <path d="M12 2L2 7L12 12L22 7L12 2Z" fill="white" opacity="0.95"/>
+          <path d="M2 17L12 22L22 17" stroke="white" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" opacity="0.8"/>
+          <path d="M2 12L12 17L22 12" stroke="white" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" opacity="0.85"/>
+        </svg>
+
+        <div class="loader-brand">
+          <div class="loader-title">Lengo 360</div>
+          <div class="loader-subtitle">Gestion d'Entreprise</div>
+        </div>
+
+        <div class="loader-spinner-wrapper">
+          <div class="loader-spinner"></div>
+          <div class="loader-spinner-inner"></div>
+        </div>
+
+        <div class="loader-text">Initialisation de votre espace...</div>
+
+        <div class="loader-progress">
+          <div class="loader-progress-bar"></div>
+        </div>
+      </div>
+    </div>
+    <div id="root"></div>
+    <script type="module" src="/src/main.tsx"></script>
+  </body>
+</html>

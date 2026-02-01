@@ -1,0 +1,80 @@
+# Lengo360 Security Headers Configuration
+# Place this file as .htaccess in your production web root
+
+# Enable mod_headers if not already enabled
+<IfModule mod_headers.c>
+    # Strict Transport Security (HSTS)
+    # Force HTTPS for 1 year, including all subdomains
+    Header always set Strict-Transport-Security "max-age=31536000; includeSubDomains; preload"
+
+    # Prevent MIME type sniffing
+    Header always set X-Content-Type-Options "nosniff"
+
+    # Prevent clickjacking attacks
+    Header always set X-Frame-Options "DENY"
+
+    # Control referrer information
+    Header always set Referrer-Policy "strict-origin-when-cross-origin"
+
+    # Restrict browser features
+    Header always set Permissions-Policy "geolocation=(), microphone=(), camera=(), payment=(), usb=()"
+
+    # Content Security Policy (CSP)
+    # Adjusted to allow Lengo Pay, Google Fonts, Orabank, Tidio, Axeptio and other required services
+    Header always set Content-Security-Policy "default-src 'self'; script-src 'self' 'unsafe-inline' 'unsafe-eval' https://challenges.cloudflare.com https://static.cloudflareinsights.com https://code.tidio.co https://*.tidio.co https://static.axept.io https://*.axept.io; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com https://*.tidio.co; img-src 'self' data: https: blob:; font-src 'self' data: https://fonts.gstatic.com https://*.tidio.co; media-src 'self' https://code.tidio.co https://*.tidio.co blob: data:; connect-src 'self' https://*.supabase.co wss://*.supabase.co https://challenges.cloudflare.com https://cloudflareinsights.com https://api.lengopay.com https://*.lengopay.com https://*.orabank.net https://ipapi.co https://*.ipapi.co https://openrouter.ai https://api.openrouter.ai https://api.z.ai https://api.ipify.org https://flagcdn.com https://api.country.is https://*.tidio.co wss://*.tidio.co https://*.axept.io; frame-src 'self' https://challenges.cloudflare.com https://*.orabank.net https://*.supabase.co https://*.tidio.co https://*.axept.io blob: data:; worker-src 'self' blob:; child-src 'self' https://*.tidio.co blob:; object-src 'none'; base-uri 'self'; form-action 'self' https://*.orabank.net;"
+
+    # Remove server information
+    Header always unset X-Powered-By
+    Header always unset Server
+
+    # Cross-Origin policies
+    Header always set Cross-Origin-Embedder-Policy "require-corp"
+    Header always set Cross-Origin-Opener-Policy "same-origin"
+    Header always set Cross-Origin-Resource-Policy "same-origin"
+</IfModule>
+
+# Force HTTPS redirect
+<IfModule mod_rewrite.c>
+    RewriteEngine On
+
+    # Redirect HTTP to HTTPS
+    RewriteCond %{HTTPS} off
+    RewriteRule ^(.*)$ https://%{HTTP_HOST}/$1 [R=301,L]
+
+    # Redirect www to non-www (or vice versa, choose one)
+    RewriteCond %{HTTP_HOST} ^www\.(.*)$ [NC]
+    RewriteRule ^(.*)$ https://%1/$1 [R=301,L]
+</IfModule>
+
+# Disable directory browsing
+Options -Indexes
+
+# Protect sensitive files
+<FilesMatch "\.(env|git|sql|md|log|htaccess)$">
+    Order Allow,Deny
+    Deny from all
+</FilesMatch>
+
+# Protect configuration files
+<Files ".env">
+    Order Allow,Deny
+    Deny from all
+</Files>
+
+# Prevent access to hidden files
+<FilesMatch "^\.">
+    Order Allow,Deny
+    Deny from all
+</FilesMatch>
+
+# Set secure cookies (if using Apache to handle cookies)
+<IfModule mod_headers.c>
+    # Make sure cookies are secure
+    Header always edit Set-Cookie ^(.*)$ "$1; HttpOnly; Secure; SameSite=Strict"
+</IfModule>
+
+# Limit request size to prevent DoS
+LimitRequestBody 10485760
+
+# Timeout settings
+Timeout 60

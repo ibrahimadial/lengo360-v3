@@ -1,0 +1,75 @@
+<svg width="800" height="1080" viewBox="0 0 800 1080" fill="none" xmlns="http://www.w3.org/2000/svg">
+  <!-- Background gradient -->
+  <defs>
+    <linearGradient id="bgGradient" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" style="stop-color:#FFF5F0;stop-opacity:1" />
+      <stop offset="50%" style="stop-color:#FFFFFF;stop-opacity:1" />
+      <stop offset="100%" style="stop-color:#F3F4F6;stop-opacity:1" />
+    </linearGradient>
+    <linearGradient id="orangeGradient" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" style="stop-color:#FB923C;stop-opacity:1" />
+      <stop offset="100%" style="stop-color:#F97316;stop-opacity:1" />
+    </linearGradient>
+    <linearGradient id="darkGradient" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" style="stop-color:#374151;stop-opacity:1" />
+      <stop offset="100%" style="stop-color:#1F2937;stop-opacity:1" />
+    </linearGradient>
+  </defs>
+
+  <!-- Background -->
+  <rect width="800" height="1080" fill="url(#bgGradient)"/>
+
+  <!-- Decorative circles -->
+  <circle cx="150" cy="200" r="100" fill="#FB923C" opacity="0.1"/>
+  <circle cx="650" cy="900" r="120" fill="#F97316" opacity="0.08"/>
+  <circle cx="100" cy="800" r="80" fill="#FB923C" opacity="0.12"/>
+
+  <!-- Main illustration -->
+  <g transform="translate(100, 200)">
+    <!-- Laptop/Device -->
+    <rect x="150" y="300" width="400" height="280" rx="12" fill="url(#darkGradient)"/>
+    <rect x="170" y="320" width="360" height="220" rx="4" fill="#FFFFFF"/>
+
+    <!-- Screen content - Dashboard -->
+    <rect x="185" y="335" width="160" height="80" rx="8" fill="#FEF3C7"/>
+    <rect x="360" y="335" width="160" height="80" rx="8" fill="#DBEAFE"/>
+    <rect x="185" y="430" width="335" height="60" rx="8" fill="#F3F4F6"/>
+    <rect x="200" y="445" width="120" height="8" rx="4" fill="#FB923C"/>
+    <rect x="200" y="460" width="200" height="8" rx="4" fill="#E5E7EB"/>
+
+    <!-- Person silhouette -->
+    <ellipse cx="350" cy="150" rx="50" ry="50" fill="url(#orangeGradient)"/>
+    <path d="M 300 200 Q 350 180 400 200 L 400 280 L 300 280 Z" fill="url(#darkGradient)"/>
+
+    <!-- Floating elements - Documents -->
+    <g opacity="0.9">
+      <rect x="50" y="200" width="80" height="100" rx="8" fill="#FFFFFF" stroke="#FB923C" stroke-width="3"/>
+      <rect x="60" y="220" width="60" height="4" rx="2" fill="#FB923C" opacity="0.3"/>
+      <rect x="60" y="235" width="50" height="4" rx="2" fill="#FB923C" opacity="0.3"/>
+      <rect x="60" y="250" width="55" height="4" rx="2" fill="#FB923C" opacity="0.3"/>
+    </g>
+
+    <g opacity="0.9">
+      <rect x="470" y="150" width="80" height="100" rx="8" fill="#FFFFFF" stroke="#F97316" stroke-width="3"/>
+      <circle cx="510" cy="185" r="15" fill="#FEF3C7"/>
+      <rect x="480" y="220" width="60" height="4" rx="2" fill="#F97316" opacity="0.3"/>
+      <rect x="480" y="235" width="50" height="4" rx="2" fill="#F97316" opacity="0.3"/>
+    </g>
+
+    <!-- Chart icon -->
+    <g transform="translate(520, 400)">
+      <circle cx="20" cy="20" r="35" fill="#10B981" opacity="0.15"/>
+      <path d="M 10 30 L 10 25 L 15 20 L 20 25 L 25 15 L 30 20 L 30 30 Z" fill="#10B981" opacity="0.6"/>
+    </g>
+
+    <!-- Lock/Security icon -->
+    <g transform="translate(50, 420)">
+      <circle cx="20" cy="20" r="35" fill="#3B82F6" opacity="0.15"/>
+      <rect x="10" y="20" width="20" height="18" rx="3" fill="#3B82F6" opacity="0.6"/>
+      <path d="M 13 20 L 13 15 Q 13 10 20 10 Q 27 10 27 15 L 27 20" stroke="#3B82F6" stroke-width="2" fill="none" opacity="0.6"/>
+    </g>
+  </g>
+
+  <!-- Bottom wave decoration -->
+  <path d="M 0 950 Q 200 920 400 950 T 800 950 L 800 1080 L 0 1080 Z" fill="#FB923C" opacity="0.05"/>
+</svg>

@@ -1,0 +1,6 @@
+/*
+  Content-Security-Policy: default-src 'self'; script-src 'self' 'unsafe-inline' 'unsafe-eval' https://code.tidio.co https://static.axept.io https://challenges.cloudflare.com https://widget-v4.tidio.co; connect-src 'self' https://api-visitor.tidio.co https://static.axept.io https://challenges.cloudflare.com https://*.supabase.co; frame-src 'self' https://widget-v4.tidio.co https://axeptio.eu; style-src 'self' 'unsafe-inline'; img-src 'self' data: https:; font-src 'self' data:;
+  X-Frame-Options: SAMEORIGIN
+  X-Content-Type-Options: nosniff
+  X-XSS-Protection: 1; mode=block
+  Referrer-Policy: strict-origin-when-cross-origin

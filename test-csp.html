@@ -1,0 +1,450 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Test CSP - Lengo 360</title>
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+      background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+      min-height: 100vh;
+      padding: 20px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .container {
+      background: white;
+      border-radius: 20px;
+      box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
+      max-width: 800px;
+      width: 100%;
+      padding: 40px;
+    }
+
+    h1 {
+      color: #2d3748;
+      margin-bottom: 10px;
+      font-size: 32px;
+    }
+
+    .subtitle {
+      color: #718096;
+      margin-bottom: 30px;
+      font-size: 16px;
+    }
+
+    .test-section {
+      background: #f7fafc;
+      border-radius: 12px;
+      padding: 20px;
+      margin-bottom: 20px;
+      border: 2px solid #e2e8f0;
+    }
+
+    .test-header {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 15px;
+    }
+
+    .test-title {
+      font-size: 18px;
+      font-weight: 600;
+      color: #2d3748;
+      flex: 1;
+    }
+
+    .status {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      padding: 6px 12px;
+      border-radius: 20px;
+      font-size: 13px;
+      font-weight: 600;
+    }
+
+    .status.pending {
+      background: #fef3c7;
+      color: #92400e;
+    }
+
+    .status.success {
+      background: #d1fae5;
+      color: #065f46;
+    }
+
+    .status.error {
+      background: #fee2e2;
+      color: #991b1b;
+    }
+
+    .test-result {
+      font-size: 14px;
+      color: #4a5568;
+      line-height: 1.6;
+      white-space: pre-wrap;
+      font-family: 'Monaco', 'Courier New', monospace;
+      background: white;
+      padding: 15px;
+      border-radius: 8px;
+      border: 1px solid #e2e8f0;
+      margin-top: 10px;
+      max-height: 200px;
+      overflow-y: auto;
+    }
+
+    .button {
+      background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+      color: white;
+      border: none;
+      padding: 14px 28px;
+      border-radius: 10px;
+      font-size: 16px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.3s ease;
+      box-shadow: 0 4px 15px rgba(102, 126, 234, 0.4);
+      width: 100%;
+      margin-top: 20px;
+    }
+
+    .button:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 6px 20px rgba(102, 126, 234, 0.5);
+    }
+
+    .button:disabled {
+      background: #cbd5e0;
+      cursor: not-allowed;
+      transform: none;
+      box-shadow: none;
+    }
+
+    .summary {
+      background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+      color: white;
+      border-radius: 12px;
+      padding: 25px;
+      margin-top: 30px;
+      text-align: center;
+    }
+
+    .summary-title {
+      font-size: 24px;
+      font-weight: 700;
+      margin-bottom: 10px;
+    }
+
+    .summary-text {
+      font-size: 16px;
+      opacity: 0.95;
+    }
+
+    .icon {
+      font-size: 20px;
+    }
+
+    .code {
+      background: #2d3748;
+      color: #68d391;
+      padding: 15px;
+      border-radius: 8px;
+      font-family: 'Monaco', 'Courier New', monospace;
+      font-size: 13px;
+      margin-top: 10px;
+      overflow-x: auto;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <h1>🔍 Test CSP - Lengo 360</h1>
+    <p class="subtitle">Vérification de la Content Security Policy et chargement des widgets</p>
+
+    <div class="test-section">
+      <div class="test-header">
+        <span class="test-title">1. Header CSP HTTP</span>
+        <span class="status pending" id="status-csp">⏳ En attente</span>
+      </div>
+      <div class="test-result" id="result-csp">Cliquez sur "Lancer les tests" pour commencer...</div>
+    </div>
+
+    <div class="test-section">
+      <div class="test-header">
+        <span class="test-title">2. Script Tidio</span>
+        <span class="status pending" id="status-tidio">⏳ En attente</span>
+      </div>
+      <div class="test-result" id="result-tidio">Cliquez sur "Lancer les tests" pour commencer...</div>
+    </div>
+
+    <div class="test-section">
+      <div class="test-header">
+        <span class="test-title">3. Script Axeptio</span>
+        <span class="status pending" id="status-axeptio">⏳ En attente</span>
+      </div>
+      <div class="test-result" id="result-axeptio">Cliquez sur "Lancer les tests" pour commencer...</div>
+    </div>
+
+    <div class="test-section">
+      <div class="test-header">
+        <span class="test-title">4. Widgets Visuels</span>
+        <span class="status pending" id="status-widgets">⏳ En attente</span>
+      </div>
+      <div class="test-result" id="result-widgets">Cliquez sur "Lancer les tests" pour commencer...</div>
+    </div>
+
+    <button class="button" onclick="runAllTests()">🚀 Lancer les tests</button>
+
+    <div class="summary" id="summary" style="display: none;">
+      <div class="summary-title" id="summary-title"></div>
+      <div class="summary-text" id="summary-text"></div>
+    </div>
+
+    <div class="code">
+      <strong>💡 Pour tester depuis le terminal :</strong><br>
+      curl -I https://lengo360.com | grep -i "content-security"
+    </div>
+  </div>
+
+  <script>
+    let testsCompleted = 0;
+    let testsTotal = 4;
+    let successCount = 0;
+
+    async function runAllTests() {
+      testsCompleted = 0;
+      successCount = 0;
+      document.querySelector('.button').disabled = true;
+      document.getElementById('summary').style.display = 'none';
+
+      await testCSPHeader();
+      await delay(1000);
+      await testTidioScript();
+      await delay(1000);
+      await testAxeptioScript();
+      await delay(1000);
+      await testWidgets();
+
+      showSummary();
+      document.querySelector('.button').disabled = false;
+    }
+
+    function delay(ms) {
+      return new Promise(resolve => setTimeout(resolve, ms));
+    }
+
+    async function testCSPHeader() {
+      updateStatus('csp', 'pending', '🔄 Test en cours...');
+      updateResult('csp', 'Vérification du header Content-Security-Policy...\n');
+
+      try {
+        const response = await fetch(window.location.origin, { method: 'HEAD' });
+        const csp = response.headers.get('content-security-policy');
+
+        if (csp) {
+          const hasTidio = csp.includes('tidio.co');
+          const hasAxeptio = csp.includes('axept.io');
+          const hasTurnstile = csp.includes('cloudflare');
+
+          let result = '✅ Header CSP trouvé !\n\n';
+          result += `Tidio autorisé: ${hasTidio ? '✅ OUI' : '❌ NON'}\n`;
+          result += `Axeptio autorisé: ${hasAxeptio ? '✅ OUI' : '❌ NON'}\n`;
+          result += `Cloudflare autorisé: ${hasTurnstile ? '✅ OUI' : '❌ NON'}\n\n`;
+          result += `CSP: ${csp.substring(0, 200)}...`;
+
+          if (hasTidio && hasAxeptio) {
+            updateStatus('csp', 'success', '✅ Succès');
+            successCount++;
+          } else {
+            updateStatus('csp', 'error', '❌ Incomplet');
+            result += '\n\n⚠️ CSP trouvée mais domaines manquants !';
+          }
+
+          updateResult('csp', result);
+        } else {
+          updateStatus('csp', 'error', '❌ Introuvable');
+          updateResult('csp', '❌ Aucun header Content-Security-Policy trouvé.\n\nCela signifie que la CSP n\'est pas configurée sur Cloudflare.\n\n👉 Suivez le guide CSP-CLOUDFLARE-URGENT.md');
+        }
+      } catch (error) {
+        updateStatus('csp', 'error', '❌ Erreur');
+        updateResult('csp', `❌ Erreur lors du test: ${error.message}`);
+      }
+
+      testsCompleted++;
+    }
+
+    async function testTidioScript() {
+      updateStatus('tidio', 'pending', '🔄 Test en cours...');
+      updateResult('tidio', 'Tentative de chargement du script Tidio...\n');
+
+      const tidioKey = 'zpksgv9spazmw8vhrpexiuxrjkywglcu'; // Clé de test
+
+      return new Promise((resolve) => {
+        const script = document.createElement('script');
+        script.src = `https://code.tidio.co/${tidioKey}.js`;
+        script.async = true;
+
+        const timeout = setTimeout(() => {
+          updateStatus('tidio', 'error', '❌ Timeout');
+          updateResult('tidio', '⏱️ Timeout : Le script n\'a pas pu se charger dans les 5 secondes.\n\n❌ Probablement bloqué par la CSP.');
+          resolve();
+        }, 5000);
+
+        script.onload = () => {
+          clearTimeout(timeout);
+          updateStatus('tidio', 'success', '✅ Chargé');
+          updateResult('tidio', '✅ Script Tidio chargé avec succès !\n\nLe widget devrait apparaître dans quelques secondes.\n\nVérifiez en bas à droite de la page.');
+          successCount++;
+          testsCompleted++;
+          resolve();
+        };
+
+        script.onerror = () => {
+          clearTimeout(timeout);
+          updateStatus('tidio', 'error', '❌ Bloqué');
+          updateResult('tidio', '❌ Script Tidio bloqué par la CSP !\n\nLe navigateur refuse de charger le script.\n\n👉 Configurez la CSP sur Cloudflare pour autoriser:\n- https://code.tidio.co\n- https://*.tidio.co');
+          testsCompleted++;
+          resolve();
+        };
+
+        document.body.appendChild(script);
+      });
+    }
+
+    async function testAxeptioScript() {
+      updateStatus('axeptio', 'pending', '🔄 Test en cours...');
+      updateResult('axeptio', 'Tentative de chargement du script Axeptio...\n');
+
+      window.axeptioSettings = {
+        clientId: "675a3e5869cb7de0c7e00bf2",
+        cookiesVersion: "lengo360-fr"
+      };
+
+      return new Promise((resolve) => {
+        const script = document.createElement('script');
+        script.src = 'https://static.axept.io/sdk.js';
+        script.async = true;
+
+        const timeout = setTimeout(() => {
+          updateStatus('axeptio', 'error', '❌ Timeout');
+          updateResult('axeptio', '⏱️ Timeout : Le script n\'a pas pu se charger dans les 5 secondes.\n\n❌ Probablement bloqué par la CSP.');
+          resolve();
+        }, 5000);
+
+        script.onload = () => {
+          clearTimeout(timeout);
+          updateStatus('axeptio', 'success', '✅ Chargé');
+          updateResult('axeptio', '✅ Script Axeptio chargé avec succès !\n\nLa bannière RGPD devrait apparaître (si première visite).');
+          successCount++;
+          testsCompleted++;
+          resolve();
+        };
+
+        script.onerror = () => {
+          clearTimeout(timeout);
+          updateStatus('axeptio', 'error', '❌ Bloqué');
+          updateResult('axeptio', '❌ Script Axeptio bloqué par la CSP !\n\nLe navigateur refuse de charger le script.\n\n👉 Configurez la CSP sur Cloudflare pour autoriser:\n- https://static.axept.io\n- https://*.axept.io');
+          testsCompleted++;
+          resolve();
+        };
+
+        document.head.appendChild(script);
+      });
+    }
+
+    async function testWidgets() {
+      updateStatus('widgets', 'pending', '🔄 Vérification...');
+      updateResult('widgets', 'Recherche des widgets dans le DOM...\n');
+
+      await delay(3000); // Attendre que les widgets se chargent
+
+      let result = '';
+      let widgetsFound = 0;
+
+      // Test Tidio
+      const tidioChat = document.getElementById('tidio-chat');
+      const tidioIframe = document.querySelector('iframe[id^="tidio-chat"]');
+      if (tidioChat || tidioIframe || window.tidioChat) {
+        result += '✅ Widget Tidio : PRÉSENT\n';
+        widgetsFound++;
+      } else {
+        result += '❌ Widget Tidio : ABSENT\n';
+      }
+
+      // Test Axeptio
+      const axeptioOverlay = document.getElementById('axeptio_overlay');
+      const axeptioBtn = document.getElementById('axeptio_btn');
+      if (axeptioOverlay || axeptioBtn || window.axeptioSDK) {
+        result += '✅ Widget Axeptio : PRÉSENT\n';
+        widgetsFound++;
+      } else {
+        result += '❌ Widget Axeptio : ABSENT\n';
+      }
+
+      result += `\n📊 Widgets détectés : ${widgetsFound}/2\n`;
+
+      if (widgetsFound === 2) {
+        updateStatus('widgets', 'success', '✅ Tous présents');
+        result += '\n🎉 Tous les widgets sont chargés et fonctionnels !';
+        successCount++;
+      } else if (widgetsFound > 0) {
+        updateStatus('widgets', 'error', '⚠️ Partiels');
+        result += '\n⚠️ Certains widgets sont manquants.';
+      } else {
+        updateStatus('widgets', 'error', '❌ Aucun');
+        result += '\n❌ Aucun widget détecté dans le DOM.';
+      }
+
+      updateResult('widgets', result);
+      testsCompleted++;
+    }
+
+    function updateStatus(testId, status, text) {
+      const element = document.getElementById(`status-${testId}`);
+      element.className = `status ${status}`;
+      element.textContent = text;
+    }
+
+    function updateResult(testId, text) {
+      const element = document.getElementById(`result-${testId}`);
+      element.textContent = text;
+    }
+
+    function showSummary() {
+      const summary = document.getElementById('summary');
+      const title = document.getElementById('summary-title');
+      const text = document.getElementById('summary-text');
+
+      if (successCount === testsTotal) {
+        title.textContent = '🎉 Tous les tests réussis !';
+        text.textContent = 'La CSP est correctement configurée et tous les widgets fonctionnent. Lengo 360 est prêt !';
+      } else if (successCount > 0) {
+        title.textContent = `⚠️ ${successCount}/${testsTotal} tests réussis`;
+        text.textContent = 'Certains widgets ne sont pas chargés. Vérifiez la configuration CSP sur Cloudflare.';
+      } else {
+        title.textContent = '❌ Aucun test réussi';
+        text.textContent = 'La CSP bloque tous les scripts. Vous devez configurer la CSP sur Cloudflare maintenant.';
+      }
+
+      summary.style.display = 'block';
+    }
+
+    // Auto-run tests on page load after 1 second
+    setTimeout(() => {
+      console.log('🔍 Lancement automatique des tests CSP...');
+      runAllTests();
+    }, 1000);
+  </script>
+</body>
+</html>

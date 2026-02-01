@@ -1,0 +1,446 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Test Scripts Natifs - Tidio & Axeptio</title>
+
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+      background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+      min-height: 100vh;
+      padding: 40px 20px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .container {
+      background: white;
+      border-radius: 20px;
+      box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
+      max-width: 900px;
+      width: 100%;
+      padding: 50px;
+    }
+
+    h1 {
+      color: #2d3748;
+      margin-bottom: 15px;
+      font-size: 36px;
+      text-align: center;
+    }
+
+    .subtitle {
+      text-align: center;
+      color: #718096;
+      margin-bottom: 40px;
+      font-size: 18px;
+    }
+
+    .test-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 25px;
+      margin-bottom: 40px;
+    }
+
+    .test-card {
+      background: #f7fafc;
+      border-radius: 12px;
+      padding: 25px;
+      border: 2px solid #e2e8f0;
+      transition: all 0.3s ease;
+    }
+
+    .test-card:hover {
+      transform: translateY(-5px);
+      box-shadow: 0 10px 25px rgba(0, 0, 0, 0.1);
+    }
+
+    .test-header {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      margin-bottom: 15px;
+    }
+
+    .test-icon {
+      font-size: 28px;
+    }
+
+    .test-title {
+      font-size: 20px;
+      font-weight: 700;
+      color: #2d3748;
+    }
+
+    .test-status {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 8px 15px;
+      border-radius: 25px;
+      font-size: 14px;
+      font-weight: 600;
+      margin-top: 15px;
+    }
+
+    .status-pending {
+      background: #fef3c7;
+      color: #92400e;
+    }
+
+    .status-success {
+      background: #d1fae5;
+      color: #065f46;
+    }
+
+    .status-error {
+      background: #fee2e2;
+      color: #991b1b;
+    }
+
+    .test-description {
+      color: #4a5568;
+      font-size: 15px;
+      line-height: 1.6;
+      margin-top: 10px;
+    }
+
+    .instructions {
+      background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+      color: white;
+      padding: 30px;
+      border-radius: 15px;
+      margin-top: 30px;
+    }
+
+    .instructions h2 {
+      font-size: 24px;
+      margin-bottom: 15px;
+    }
+
+    .instructions ul {
+      margin-left: 20px;
+      margin-top: 15px;
+    }
+
+    .instructions li {
+      margin-bottom: 10px;
+      line-height: 1.6;
+    }
+
+    .code {
+      background: rgba(255, 255, 255, 0.1);
+      padding: 8px 12px;
+      border-radius: 6px;
+      font-family: monospace;
+      font-size: 14px;
+      margin-top: 10px;
+      display: inline-block;
+    }
+
+    .results {
+      margin-top: 30px;
+      padding: 25px;
+      background: #edf2f7;
+      border-radius: 12px;
+      display: none;
+    }
+
+    .results.show {
+      display: block;
+    }
+
+    .results h3 {
+      color: #2d3748;
+      margin-bottom: 15px;
+      font-size: 20px;
+    }
+
+    .result-item {
+      padding: 15px;
+      background: white;
+      border-radius: 8px;
+      margin-bottom: 12px;
+      border-left: 4px solid #e2e8f0;
+    }
+
+    .result-item.success {
+      border-left-color: #10b981;
+    }
+
+    .result-item.error {
+      border-left-color: #ef4444;
+    }
+
+    .result-title {
+      font-weight: 600;
+      color: #2d3748;
+      margin-bottom: 5px;
+    }
+
+    .result-details {
+      color: #718096;
+      font-size: 14px;
+      font-family: monospace;
+    }
+
+    .button {
+      background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+      color: white;
+      border: none;
+      padding: 16px 35px;
+      border-radius: 12px;
+      font-size: 18px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.3s ease;
+      box-shadow: 0 4px 15px rgba(102, 126, 234, 0.4);
+      width: 100%;
+      margin-top: 25px;
+    }
+
+    .button:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 6px 25px rgba(102, 126, 234, 0.5);
+    }
+  </style>
+
+  <!-- Axeptio - Cookie Consent -->
+  <script>
+    window.axeptioSettings = {
+      clientId: "696f9909d36f2062d16451e2",
+      cookiesVersion: "lengo360-fr"
+    };
+  </script>
+  <script async src="https://static.axept.io/sdk.js"></script>
+
+  <!-- Tidio - Live Chat -->
+  <script async src="https://code.tidio.co/zpksgv9spazmw8vhrpexiuxrjkywglcu.js"></script>
+</head>
+<body>
+  <div class="container">
+    <h1>🧪 Test Scripts Natifs</h1>
+    <p class="subtitle">Vérification du chargement de Tidio et Axeptio sans CORS</p>
+
+    <div class="test-grid">
+      <div class="test-card">
+        <div class="test-header">
+          <span class="test-icon">💬</span>
+          <span class="test-title">Tidio</span>
+        </div>
+        <p class="test-description">
+          Script chargé en natif depuis code.tidio.co
+        </p>
+        <div class="test-status status-pending" id="status-tidio">
+          ⏳ Vérification...
+        </div>
+      </div>
+
+      <div class="test-card">
+        <div class="test-header">
+          <span class="test-icon">🍪</span>
+          <span class="test-title">Axeptio</span>
+        </div>
+        <p class="test-description">
+          Script chargé en natif depuis static.axept.io
+        </p>
+        <div class="test-status status-pending" id="status-axeptio">
+          ⏳ Vérification...
+        </div>
+      </div>
+
+      <div class="test-card">
+        <div class="test-header">
+          <span class="test-icon">🚫</span>
+          <span class="test-title">Erreurs CORS</span>
+        </div>
+        <p class="test-description">
+          Vérification de l'absence d'erreurs
+        </p>
+        <div class="test-status status-pending" id="status-cors">
+          ⏳ Vérification...
+        </div>
+      </div>
+    </div>
+
+    <div class="instructions">
+      <h2>📋 Ce qui devrait se passer :</h2>
+      <ul>
+        <li>✅ <strong>Tidio</strong> : Bulle de chat visible en bas à droite</li>
+        <li>✅ <strong>Axeptio</strong> : Bannière cookies visible (si première visite)</li>
+        <li>✅ <strong>Console</strong> : Aucune erreur "blocked by CORS policy"</li>
+        <li>✅ <strong>Network</strong> : Status 200 pour sdk.js et tidio.js</li>
+      </ul>
+
+      <div class="code">
+        💡 Ouvrez la console (F12) pour voir les détails
+      </div>
+    </div>
+
+    <button class="button" onclick="runTests()">🔍 Relancer les Tests</button>
+
+    <div class="results" id="results">
+      <h3>📊 Résultats des Tests</h3>
+      <div id="results-content"></div>
+    </div>
+  </div>
+
+  <script>
+    console.log('🧪 [Test] Démarrage des tests de chargement...');
+
+    let testsRun = false;
+
+    function updateStatus(element, status, text) {
+      const statusEl = document.getElementById(element);
+      statusEl.className = `test-status status-${status}`;
+      statusEl.textContent = text;
+    }
+
+    function addResult(title, details, success) {
+      const resultsContent = document.getElementById('results-content');
+      const resultDiv = document.createElement('div');
+      resultDiv.className = `result-item ${success ? 'success' : 'error'}`;
+      resultDiv.innerHTML = `
+        <div class="result-title">${success ? '✅' : '❌'} ${title}</div>
+        <div class="result-details">${details}</div>
+      `;
+      resultsContent.appendChild(resultDiv);
+    }
+
+    function showResults() {
+      document.getElementById('results').classList.add('show');
+    }
+
+    function runTests() {
+      console.log('🔄 [Test] Nouveau test lancé...');
+      const resultsContent = document.getElementById('results-content');
+      resultsContent.innerHTML = '';
+      document.getElementById('results').classList.remove('show');
+
+      setTimeout(() => {
+        checkTidio();
+        checkAxeptio();
+        checkCorsErrors();
+        showResults();
+      }, 3000);
+    }
+
+    function checkTidio() {
+      console.log('🔍 [Test] Vérification Tidio...');
+
+      const tidioChat = document.getElementById('tidio-chat');
+      const tidioIframe = document.querySelector('iframe[id^="tidio-chat"]');
+      const tidioWindow = window.tidioChat || window.tidioChatApi;
+
+      if (tidioChat || tidioIframe || tidioWindow) {
+        console.log('✅ [Test] Tidio détecté !', {
+          element: !!tidioChat,
+          iframe: !!tidioIframe,
+          api: !!tidioWindow
+        });
+        updateStatus('status-tidio', 'success', '✅ Chargé');
+        addResult('Tidio chargé avec succès',
+          `Widget détecté : ${tidioChat ? 'Element' : tidioIframe ? 'Iframe' : 'API'}`,
+          true
+        );
+      } else {
+        console.warn('⚠️ [Test] Tidio non détecté après 3s');
+        updateStatus('status-tidio', 'error', '❌ Non chargé');
+        addResult('Tidio non détecté',
+          'Le widget n\'est pas encore chargé ou est bloqué',
+          false
+        );
+      }
+    }
+
+    function checkAxeptio() {
+      console.log('🔍 [Test] Vérification Axeptio...');
+
+      const axeptioOverlay = document.getElementById('axeptio_overlay');
+      const axeptioBtn = document.getElementById('axeptio_btn');
+      const axeptioWindow = window.axeptioSDK || window._axcb;
+
+      if (axeptioOverlay || axeptioBtn || axeptioWindow) {
+        console.log('✅ [Test] Axeptio détecté !', {
+          overlay: !!axeptioOverlay,
+          button: !!axeptioBtn,
+          sdk: !!axeptioWindow
+        });
+        updateStatus('status-axeptio', 'success', '✅ Chargé');
+        addResult('Axeptio chargé avec succès',
+          `Widget détecté : ${axeptioOverlay ? 'Overlay' : axeptioBtn ? 'Button' : 'SDK'}`,
+          true
+        );
+      } else {
+        console.warn('⚠️ [Test] Axeptio non détecté après 3s');
+        updateStatus('status-axeptio', 'error', '❌ Non chargé');
+        addResult('Axeptio non détecté',
+          'Le widget n\'est pas encore chargé, cookies acceptés, ou est bloqué',
+          false
+        );
+      }
+    }
+
+    function checkCorsErrors() {
+      console.log('🔍 [Test] Vérification erreurs CORS...');
+
+      const originalConsoleError = console.error;
+      let corsErrorDetected = false;
+
+      console.error = function(...args) {
+        const message = args.join(' ');
+        if (message.includes('CORS') || message.includes('blocked')) {
+          corsErrorDetected = true;
+          console.log('❌ [Test] Erreur CORS détectée:', message);
+        }
+        originalConsoleError.apply(console, args);
+      };
+
+      setTimeout(() => {
+        console.error = originalConsoleError;
+
+        if (corsErrorDetected) {
+          updateStatus('status-cors', 'error', '❌ Erreurs détectées');
+          addResult('Erreurs CORS présentes',
+            'Des erreurs de blocage CORS ont été détectées dans la console',
+            false
+          );
+        } else {
+          updateStatus('status-cors', 'success', '✅ Aucune erreur');
+          addResult('Aucune erreur CORS',
+            'Les scripts se chargent sans restrictions',
+            true
+          );
+        }
+      }, 2000);
+    }
+
+    // Auto-run tests on page load
+    window.addEventListener('load', () => {
+      console.log('📄 [Test] Page chargée, lancement des tests dans 3 secondes...');
+      if (!testsRun) {
+        testsRun = true;
+        setTimeout(() => {
+          runTests();
+        }, 3000);
+      }
+    });
+
+    // Log script loads
+    console.log('📜 [Test] Scripts déclarés :');
+    console.log('  - Axeptio: https://static.axept.io/sdk.js');
+    console.log('  - Tidio: https://code.tidio.co/zpksgv9spazmw8vhrpexiuxrjkywglcu.js');
+    console.log('⏱️ [Test] Attente du chargement des scripts...');
+  </script>
+</body>
+</html>
